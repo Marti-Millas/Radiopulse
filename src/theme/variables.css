@@ -1,2 +1,30 @@
 /* For information on how to create your own theme, please refer to:
 http://ionicframework.com/docs/theming/ */
+.page-shell {
+  max-width: 780px;
+  margin: 0 auto;
+}
+
+.section-card {
+  margin-bottom: 12px;
+}
+
+.photo-wrapper {
+  width: 100%;
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.preview-photo {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.saved-date {
+  margin-top: 8px;
+  margin-bottom: 0;
+  font-size: 0.85rem;
+}
