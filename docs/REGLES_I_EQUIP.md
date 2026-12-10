@@ -3,9 +3,9 @@
 ## 1. Context i equip del projecte
 - **Projecte:** RadioPulse (PMDM — UVic / Teknós).
 - **Data límit d'entrega:** 10/12/2026 23:59.
-- **Carpeta local:** `C:\radiopulse`.
-- **Entorn Android local:** JDK 21 a `C:\Java\jdk-21` (eliminar `org.gradle.java.home` i `org.gradle.java.installations.paths` de `android/gradle.properties` abans de pujar a GitHub).
-- **Rols:** L'usuari valida a l'emulador, genera l'APK i gestiona manualment les pujades a GitHub; l'assistent revisa l'arquitectura, manté l'estil de classe i actualitza la documentació.
+- **Repositori:** `https://github.com/Marti-Millas/Radiopulse.git`.
+- **Entorn i compilació:** Treball d'UI i proves web a classe; compilació final de l'APK a l'equip amb Android SDK configurat (comprovant que no quedin rutes locals indegudes a `android/gradle.properties` ni `node_modules` al repositori).
+- **Rols:** L'usuari valida la interfície, genera l'APK i gestiona manualment les pujades a GitHub; l'assistent revisa l'arquitectura, manté l'estil de classe i actualitza la documentació.
 
 ## 2. Regles de control i persistència de context
 - **GitHub:** No pujar res a GitHub ni fer canvis remots sense permís exprés de l'usuari.

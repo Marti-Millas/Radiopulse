@@ -1,7 +1,7 @@
 # Seguiment del projecte — RadioPulse
 
 - **Projecte:** RadioPulse (PMDM — UVic / Teknós)
-- **Estat actual:** Pas 6 — Codi i funcionalitats validades a l'emulador Android i ajust visual de Favorits fet. Pendent de captures finals, APK definitiu, neteja de `gradle.properties` i entrega.
+- **Estat actual:** Disseny visual fosc, contrast de cerca/xips, targeta de Favorits, documentació i captures preparades per pujar a GitHub. Pendent de generar l'APK a casa amb l'Android SDK, revisar `android/gradle.properties` i fer l'entrega abans de les 23:59.
 - **Entrega límit:** 10/12/2026 23:59
 - **API externa:** Radio Browser API (`https://de1.api.radio-browser.info/json/stations/search`) amb fallback local (`Catalunya Ràdio`, `RAC1`, `BBC World Service`).
 - **Plugins Capacitor integrats (3):** `@capacitor/network`, `@capacitor/camera`, `@capacitor/haptics`.
@@ -9,8 +9,7 @@
 ## Historial pas a pas
 
 ### Pas 1 — Preparació del projecte i entorn
-- Creat el projecte `radiopulse` amb Ionic React + TypeScript + Capacitor a `C:\radiopulse`.
-- Configurat l'entorn local amb JDK 21 (`C:\Java\jdk-21`) per compilar Android sense problemes de rutes.
+- Configurat el projecte `radiopulse` amb Ionic React + TypeScript + Capacitor.
 
 ### Pas 2 — Tipus de dades i servei d'API
 - Creats els tipus a `src/types/station.ts` (`RadioStation` i `FavoriteStation`).
@@ -23,15 +22,14 @@
 - Implementades les 4 pantalles (`ExplorePage.tsx`, `StationDetailPage.tsx`, `FavoritesPage.tsx`, `StatusPage.tsx`) i el component `AppHeader.tsx`.
 - Configurada la navegació per pestanyes i rutes a `src/App.tsx`, integrant `@capacitor/camera` a *Favorits* i `@capacitor/network` a *Estat*.
 
-### Pas 5 — Compilació Android i proves a l'emulador
-- Compilat el projecte Android (`BUILD SUCCESSFUL`) i provades les funcionalitats a l'emulador: cerca, filtres, detall, àudio, favorits, càmera/canvi de foto, estat de xarxa i mode avió.
+### Pas 5 — Poliment visual i proves en mode mòbil
+- Unificat el tema fosc a `src/theme/variables.css`, millorat el contrast de la barra de cerca i dels xips a `ExplorePage.tsx`, i ajustat `FavoritesPage.tsx` perquè la foto es vegi sense tallar amb botons de foto clars i creu d'eliminació.
+- Provat el flux complet, `localStorage`, favorits i comportament offline en vista mòbil.
 
-### Pas 6 — Ajust visual final, documentació i tancament
-- Corregit l'espaiat de `Guardat el: ...` a `FavoritesPage.tsx` i `variables.css` perquè es llegeixi sencer sota la foto.
-- Actualitzats `README.md`, `docs/REGLES_I_EQUIP.md` i `docs/SEGUIMENT.md`.
+### Pas 6 — Captures finals i documentació
+- Desades les captures finals a `docs/screenshots/` i actualitzats `README.md`, `docs/REGLES_I_EQUIP.md` i `docs/SEGUIMENT.md`.
 
 ## Proper pas exacte
-1. Desar les 4 captures a `docs/screenshots/` (`01-explorar.png`, `02-detall.png`, `03-favorits.png`, `04-estat.png`).
-2. Executar `npm run build` i `npx cap sync android`, i generar l'APK a Android Studio (**Build > Build App(s) / APK(s) > Build APK(s)**).
-3. Eliminar `org.gradle.java.home` i `org.gradle.java.installations.paths` de `android/gradle.properties`.
-4. Pujar el codi net (sense `node_modules`) a GitHub i fer l'entrega abans de les 23:59.
+1. Comprovar que les 6 captures estan desades a `docs/screenshots/` amb els noms exactes enllaçats al `README.md`.
+2. Revisar `git status` per assegurar que no hi ha `node_modules` ni rutes locals indegudes, i fer `git add .`, `git commit` i `git push`.
+3. A casa (amb Android SDK): fer `git pull`, executar `npm run build` i `npx cap sync android`, generar l'APK a Android Studio (**Build > Build App(s) / APK(s) > Build APK(s)**), verificar `android/gradle.properties` i enviar l'entrega abans de les 23:59.

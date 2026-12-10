@@ -8,14 +8,12 @@ import {
   IonContent,
   IonIcon,
   IonImg,
-  IonItem,
-  IonLabel,
   IonList,
   IonPage,
   IonText,
 } from '@ionic/react';
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
-import { cameraOutline, trashOutline } from 'ionicons/icons';
+import { cameraOutline, closeOutline, trashOutline } from 'ionicons/icons';
 import AppHeader from '../components/AppHeader';
 import {
   getFavorites,
@@ -57,6 +55,12 @@ export default function FavoritesPage() {
     }
   };
 
+  const handleRemovePhoto = (stationuuid: string) => {
+    setPhotoError('');
+    updateFavoriteExtra(stationuuid, { photoDataUrl: undefined });
+    loadFavorites();
+  };
+
   const handleRemoveFavorite = async (item: FavoriteStation) => {
     await toggleFavoriteStation(item.station);
     loadFavorites();
@@ -93,8 +97,21 @@ export default function FavoritesPage() {
               {favorites.map((item) => (
                 <IonCard className="section-card" key={item.station.stationuuid}>
                   <IonCardHeader>
-                    <IonCardTitle>{item.station.name}</IonCardTitle>
+                    <div className="fav-header-row">
+                      <IonCardTitle>{item.station.name}</IonCardTitle>
+                      <IonButton
+                        fill="clear"
+                        size="small"
+                        color="medium"
+                        className="fav-remove-btn"
+                        aria-label={`Treure ${item.station.name} de favorits`}
+                        onClick={() => void handleRemoveFavorite(item)}
+                      >
+                        <IonIcon slot="icon-only" icon={closeOutline} />
+                      </IonButton>
+                    </div>
                   </IonCardHeader>
+
                   <IonCardContent>
                     <p>
                       {item.station.country || 'Desconegut'} ·{' '}
@@ -102,7 +119,7 @@ export default function FavoritesPage() {
                     </p>
 
                     {item.photoDataUrl && (
-                      <div className="ion-margin-vertical photo-wrapper">
+                      <div className="photo-wrapper">
                         <IonImg
                           className="preview-photo"
                           src={item.photoDataUrl}
@@ -111,7 +128,9 @@ export default function FavoritesPage() {
                       </div>
                     )}
 
-                    <IonItem lines="none" className="ion-no-padding">
+                    <div
+                      className={`photo-actions ${item.photoDataUrl ? '' : 'single-btn'}`}
+                    >
                       <IonButton
                         size="small"
                         fill="outline"
@@ -121,17 +140,18 @@ export default function FavoritesPage() {
                         {item.photoDataUrl ? 'Canviar foto' : 'Fer foto'}
                       </IonButton>
 
-                      <IonButton
-                        slot="end"
-                        size="small"
-                        color="danger"
-                        fill="clear"
-                        onClick={() => void handleRemoveFavorite(item)}
-                      >
-                        <IonIcon slot="start" icon={trashOutline} />
-                        Treure
-                      </IonButton>
-                    </IonItem>
+                      {item.photoDataUrl && (
+                        <IonButton
+                          size="small"
+                          fill="clear"
+                          color="danger"
+                          onClick={() => handleRemovePhoto(item.station.stationuuid)}
+                        >
+                          <IonIcon slot="start" icon={trashOutline} />
+                          Treure foto
+                        </IonButton>
+                      )}
+                    </div>
 
                     <IonText color="medium">
                       <p className="saved-date">

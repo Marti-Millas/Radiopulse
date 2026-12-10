@@ -8,7 +8,7 @@ Oferir una experiència mòbil clara i funcional per cercar emissores de ràdio 
 
 ## API externa utilitzada
 
-- **Radio Browser API** (`[https://de1.api.radio-browser.info/json/stations/search](https://de1.api.radio-browser.info/json/stations/search)`)
+- **Radio Browser API** (`https://de1.api.radio-browser.info/json/stations/search`)
   - **Consum asíncron:** Utilitza `CapacitorHttp.get` en entorn natiu Android (`Capacitor.isNativePlatform()`) i `fetch` en navegador web.
   - **Interacció:** Cerca per text, filtratge ràpid per etiquetes (`NEWS`, `POP`, `ROCK`, `JAZZ`, `ELECTRONIC`), vista de detall amb reproductor d'àudio i gestió de favorits.
   - **Gestió d'estat, errors i contingència:** Mostra indicadors de càrrega (`IonSpinner`), missatges d'error visibles i un *fallback* automàtic amb emissores de prova (`Catalunya Ràdio`, `RAC1`, `BBC World Service`) quan no hi ha connexió o el servidor no respon.
@@ -17,7 +17,7 @@ Oferir una experiència mòbil clara i funcional per cercar emissores de ràdio 
 
 - **Explorar (`/explore`):** Cerca d'emissores en directe per nom, filtres per etiqueta, informació de país, qualitat (`kbps`) i etiquetes, amb avís visible si s'activen les emissores de prova.
 - **Detall d'emissora (`/station/:id`):** Fitxa completa de l'emissora, reproductor d'àudio en directe i botó per afegir o treure de favorits.
-- **Favorits (`/favorites`):** Llistat persistent en emmagatzematge local (`localStorage`) de les emissores guardades, amb opció per fer o canviar una foto amb la càmera, eliminar l'emissora i veure la data en què es va guardar.
+- **Favorits (`/favorites`):** Llistat persistent en emmagatzematge local (`localStorage`) de les emissores guardades, amb opció per fer o canviar una foto amb la càmera, treure la foto, eliminar l'emissora de favorits i veure la data en què es va guardar.
 - **Estat i Xarxa (`/status`):** Consulta de l'estat de connexió (`Connectat` / `Sense connexió`), tipus de xarxa, escolta en directe de canvis de xarxa i comprovació manual.
 
 ## Plugins Capacitor utilitzats
@@ -86,6 +86,10 @@ Oferir una experiència mòbil clara i funcional per cercar emissores de ràdio 
 
 ## Captures de pantalla
 
-| Explorar | Detall d'emissora | Favorits (amb càmera) | Estat i Xarxa |
-| :---: | :---: | :---: | :---: |
-| ![Explorar](docs/screenshots/01-explorar.png) | ![Detall](docs/screenshots/02-detall.png) | ![Favorits](docs/screenshots/03-favorits.png) | ![Estat](docs/screenshots/04-estat.png) |
+| Explorar | Detall (sense guardar) | Detall (guardat) |
+| :---: | :---: | :---: |
+| ![Explorar](docs/screenshots/01-explorar.png) | ![Detall sense guardar](docs/screenshots/02-detall-guardar.png) | ![Detall guardat](docs/screenshots/03-detall-guardat.png) |
+
+| Favorits (sense foto) | Favorits (amb foto) | Estat i Xarxa |
+| :---: | :---: | :---: |
+| ![Favorits sense foto](docs/screenshots/04-favorits-sense-foto.png) | ![Favorits amb foto](docs/screenshots/05-favorits-amb-foto.png) | ![Estat i Xarxa](docs/screenshots/06-estat-xarxa.png) |

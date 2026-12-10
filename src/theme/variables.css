@@ -1,30 +1,188 @@
-/* For information on how to create your own theme, please refer to:
-http://ionicframework.com/docs/theming/ */
+:root {
+  --ion-color-primary: #38bdf8;
+  --ion-color-primary-rgb: 56, 189, 248;
+  --ion-color-primary-contrast: #082f49;
+  --ion-color-primary-shade: #31a6da;
+  --ion-color-primary-tint: #4cc4f9;
+
+  --ion-background-color: #0b1120;
+  --ion-background-color-rgb: 11, 17, 32;
+  --ion-text-color: #f1f5f9;
+  --ion-text-color-rgb: 241, 245, 249;
+
+  --ion-toolbar-background: #0f172a;
+  --ion-toolbar-color: #f8fafc;
+  --ion-tab-bar-background: #0f172a;
+  --ion-tab-bar-color: #94a3b8;
+  --ion-tab-bar-color-selected: #38bdf8;
+
+  --ion-card-background: #162032;
+  --ion-item-background: #162032;
+
+  --rp-border: rgba(148, 163, 184, 0.16);
+  --rp-muted: #94a3b8;
+  --rp-accent-soft: rgba(56, 189, 248, 0.14);
+}
+
+ion-toolbar {
+  --border-color: var(--rp-border);
+}
+
+ion-tab-bar {
+  border-top: 1px solid var(--rp-border);
+}
+
 .page-shell {
-  max-width: 780px;
-  margin: 0 auto;
+  padding: 14px 14px 28px;
+  min-height: 100%;
+  background: radial-gradient(circle at top, #13213c 0%, #0b1120 65%);
 }
 
 .section-card {
-  margin-bottom: 12px;
+  background: var(--ion-card-background);
+  border: 1px solid var(--rp-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(2, 6, 23, 0.45);
+  margin: 0 0 14px 0;
+  overflow: hidden;
+}
+
+.section-card ion-card-header {
+  padding-bottom: 6px;
+}
+
+.section-card ion-card-title {
+  color: #f8fafc;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.section-card ion-card-subtitle {
+  color: #38bdf8;
+  font-weight: 600;
+  font-size: 0.82rem;
+}
+
+.section-card ion-card-content {
+  color: #cbd5e1;
+  line-height: 1.45;
+}
+
+.fav-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.fav-remove-btn {
+  margin: -6px -8px 0 0;
+  --padding-start: 6px;
+  --padding-end: 6px;
+}
+
+ion-searchbar {
+  --background: #1e293b;
+  --color: #f8fafc;
+  --placeholder-color: #cbd5e1;
+  --placeholder-opacity: 1;
+  --icon-color: #38bdf8;
+  --clear-button-color: #f8fafc;
+  --border-radius: 12px;
+  padding-inline: 0;
+}
+
+ion-searchbar .searchbar-input.sc-ion-searchbar-md,
+ion-searchbar .searchbar-input.sc-ion-searchbar-ios,
+ion-searchbar .searchbar-clear-icon.sc-ion-searchbar-md,
+ion-searchbar .searchbar-clear-icon.sc-ion-searchbar-ios {
+  color: #f8fafc;
+}
+
+ion-item ion-label p {
+  color: #cbd5e1;
+}
+
+ion-chip {
+  --background: rgba(30, 41, 59, 0.92);
+  --color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  font-weight: 600;
+}
+
+ion-chip ion-label {
+  color: #e2e8f0;
+}
+
+ion-chip.ion-color-primary {
+  --background: rgba(56, 189, 248, 0.22);
+  --color: #7dd3fc;
+  border-color: #38bdf8;
+}
+
+ion-chip.ion-color-primary ion-label {
+  color: #7dd3fc;
+}
+
+ion-button[fill="outline"] {
+  --color: #e2e8f0;
+  --border-color: rgba(148, 163, 184, 0.35);
 }
 
 .photo-wrapper {
-  width: 100%;
-  overflow: hidden;
-  border-radius: 8px;
+  margin: 10px 0 8px;
 }
 
 .preview-photo {
   display: block;
   width: 100%;
-  max-height: 240px;
-  object-fit: cover;
-  border-radius: 8px;
+  height: 170px;
+  object-fit: contain;
+  background: #0b1120;
+  border-radius: 10px;
+  border: 1px solid var(--rp-border);
+}
+
+.photo-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 8px;
+  margin-bottom: 6px;
+}
+
+.photo-actions.single-btn {
+  grid-template-columns: 1fr;
+}
+
+.photo-actions ion-button {
+  margin: 0;
+  --border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.78rem;
+  height: 36px;
+}
+
+.photo-actions ion-button[color="danger"] {
+  --background: rgba(239, 68, 68, 0.14);
+  --color: #f87171;
+  --border-color: rgba(239, 68, 68, 0.35);
+  --border-style: solid;
+  --border-width: 1px;
 }
 
 .saved-date {
-  margin-top: 8px;
-  margin-bottom: 0;
-  font-size: 0.85rem;
+  display: block;
+  margin: 6px 0 4px;
+  font-size: 0.84rem;
+  color: var(--rp-muted);
+}
+
+.chip-row,
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
 }

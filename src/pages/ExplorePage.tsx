@@ -68,7 +68,7 @@ export default function ExplorePage() {
             <IonCardContent>
               <IonSearchbar
                 value={query}
-                placeholder="Cerca per nom (ex. Catalunya, BBC, Jazz...)"
+                placeholder="Cerca per nom: "
                 onIonInput={(e) => setQuery(e.detail.value ?? '')}
               />
 
